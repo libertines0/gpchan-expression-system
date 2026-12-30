@@ -1,0 +1,14 @@
+.gp-face{display:block!important;height:var(--gp-size,140px)!important;font-size:0!important;line-height:0!important}
+.gp-face::before{content:"";display:inline-block;width:var(--gp-size,140px);height:100%;background:var(--gp-img) center/contain no-repeat}
+.gp-wait{position:fixed;right:16px;bottom:90px;z-index:1000;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+.gp-face::before{animation:gp-in .22s ease-out}
+@keyframes gp-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+p.gp-face{text-align:var(--gp-align,left)!important}
+.gp-face.gp-closed::before{background-image:var(--gp-blink)}
+.gp-theme .gp-face::before{border-radius:22%;background-color:transparent;background-image:var(--gp-img),radial-gradient(ellipse at 50% 65%,#57e2ff42,transparent 68%)}
+.gp-theme .gp-face.gp-closed::before{background-image:var(--gp-blink),radial-gradient(ellipse at 50% 65%,#57e2ff42,transparent 68%)}
+.gp-theme .gp-wait::after{content:"생각 중…";display:block;width:max-content;margin:-4px auto 0;padding:5px 12px;border-radius:20px;background:#323f9e;color:#fff;font:600 12px/1.4 sans-serif}
+@media(max-width:720px){.gp-wait{right:8px;bottom:140px;--gp-size:96px}}
+.gp-face[data-gp]{text-align:var(--gp-align,left)!important}.gp-face[data-gp]>*{display:none!important}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지피쨩 표정 모음 · GPCHAN</title>
+<link rel="stylesheet" href="gp.css">
+<style>
+*{box-sizing:border-box}
+body{--bg:#f1f4ff;--card:white;--ink:#181e39;--accent:#304cdd;--sub:#555e7c;background:var(--bg);color:var(--ink);margin:0;font:15px/1.5 "Malgun Gothic",sans-serif}
+body.dark{--bg:#101323;--card:#20263c;--ink:#fff;--accent:#73edff;--sub:#bac4df;color-scheme:dark}
+main{max-width:1260px;padding:34px 24px;margin:auto}
+header,form,label,article{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:24px}
+small{font:bold 12px monospace;color:var(--accent);letter-spacing:2px}
+h1{font-size:30px;letter-spacing:-1.5px;margin:5px 0}
+form{gap:16px;justify-content:center}
+button,select{font:inherit;border:0;cursor:pointer;border-radius:10px;background:var(--card);color:var(--ink);padding:8px 12px}
+button[aria-pressed=true],button:hover{background:#354edf;color:white}
+input{accent-color:#354edf;width:110px}
+output{min-width:48px;font:14px monospace}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,186px),1fr));gap:14px}
+article{background:var(--card);border-radius:18px;padding:12px;cursor:pointer;gap:2px;flex-direction:column}
+article:hover,article:focus-visible{outline:2px solid var(--accent)}
+article p{margin:0 0 6px;width:100%;text-align:center}
+article code{font-size:13px;color:var(--sub)}
+#message{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 18px;background:#354edf;color:white;border-radius:18px;white-space:nowrap}
+#message:empty{display:none}
+@media(max-width:460px){main{padding:16px}section{gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,166px),1fr))}article{padding:8px 3px}}
+body.show-closed p[data-closed]::before{background-image:var(--closed-preview)!important}</style>
+</head>
+<body>
+<main>
+<header><div><small>▼ GPCHAN &nbsp; / &nbsp; EXPRESSION LAB</small>
+<h1>지피쨩의 표정 24종</h1>
+그림을 누르면 태그가 복사됩니다.</div>
+<form>
+<label>크기 <input type="range" name="size" min="120" max="160" value="140"><output>140px</output></label>
+<select name="align" aria-label="표정 위치"><option value="left">왼쪽</option><option value="center" selected>가운데</option><option value="right">오른쪽</option></select>
+<button type="button" id="eyes" aria-pressed="false">눈 감은 모습</button><button type="button" id="theme" aria-pressed="false">어두운 배경</button>
+<button type="button" id="waiting" aria-pressed="false">생성 중 표시</button>
+</form></header>
+<section></section>
+<div id="message" role="status"></div>
+</main>
+<script src="expressions.js"></script>
+<script src="preview.js"></script>
+<script src="gp.js"></script>
+</body></html>

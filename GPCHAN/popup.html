@@ -1,0 +1,30 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<style>
+body{width:296px;margin:0;padding:18px;background:#f0f3ff;color:#172344;font:14px/1.5 "Malgun Gothic",sans-serif}
+header,label{display:flex;align-items:center;justify-content:space-between}
+header{justify-content:start;gap:10px;color:#3049ce;font-size:17px}
+img{width:64px}small{display:block;color:#55628a;font-size:12px}
+section{background:white;padding:6px 14px;border-radius:15px;margin-top:12px}
+label{min-height:36px}input{accent-color:#334fde;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px}
+select,button{border:none;border-radius:8px;padding:6px 10px;color:#253ea1;background:#edf1ff}
+button{cursor:pointer;width:100%;margin:5px 0;background:#344eda;color:white;padding:9px}
+button:disabled{background:#edeef9;color:#596183;cursor:default}
+a{display:block;text-align:center;margin-top:13px;color:#3249c5}
+</style>
+<header><img src="assets/gpchan/hello.webp" alt=""><div><b>GPCHAN · 0.5.0</b><small id="status">ChatGPT 연결 확인 중</small><small id="diagnosis"></small></div></header>
+<section>
+<label>표정 표시<input id="enabled" type="checkbox"></label>
+<label>등록한 곳에만 표시<input id="limited" type="checkbox"></label>
+<button id="scope" disabled>현재 범위 확인 중</button>
+<small id="info"></small>
+</section>
+<section>
+<label>크기 <input id="size" type="range" min="120" max="160"><output></output></label>
+<label>위치 <select id="align"><option value="left">왼쪽</option><option value="center">가운데</option><option value="right">오른쪽</option></select></label>
+<label>생성 중 생각 표시<input id="wait" type="checkbox"></label>
+<label>표정별 눈 깜빡임<input id="blink" type="checkbox"></label>
+<label>지피쨩 테마<input id="theme" type="checkbox"></label>
+</section>
+<a href="demo.html" target="_blank">한 답변에 표정 3개 보기</a><a href="preview.html" target="_blank">표정 24종 보기 · 태그 복사</a>
+<script src="popup.js"></script></html>
